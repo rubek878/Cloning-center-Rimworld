@@ -31,3 +31,6 @@ Copy this folder into `RimWorld/Mods`.
 `cd Source && dotnet build -c Release` (see `KaminoCloning.csproj` for the game assemblies it expects). Output goes to `1.7/Assemblies`.
 
 Author: Rubek
+
+## AI disclosure
+This mod was made with the help of artificial intelligence (AI).
