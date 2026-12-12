@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- 5x5 center: automatically makes clones in the growth vats around it and speeds those vats up. -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>KaminoCloningFacility</defName>
+		<label>cloning center</label>
+		<description>A large cloning complex. Put a DNA template inside, choose a clone type and an amount, and it loads embryos into the idle growth vats next to it, then puts the newborn clones back into a vat so they grow up on their own.\n\nEvery working growth vat next to the center grows faster. Cloning accelerators placed near the center add even more speed. Faster growth costs more power and eats nutrition faster.\n\nA dose of go-juice doubles the whole production speed for half a day.\n\nPlace growth vats directly against the center (and leave room for colonists to reach them and to feed them nutrition).</description>
+		<thingClass>KaminoCloning.Building_KaminoFacility</thingClass>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>Things/Building/KaminoFacility</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(5,5)</drawSize>
+		</graphicData>
+		<size>(5,5)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>900</MaxHitPoints>
+			<WorkToBuild>30000</WorkToBuild>
+			<Mass>400</Mass>
+			<Flammability>0.4</Flammability>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<Plasteel>150</Plasteel>
+			<ComponentIndustrial>12</ComponentIndustrial>
+			<ComponentSpacer>4</ComponentSpacer>
+		</costList>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>Impassable</passability>
+		<blockWind>true</blockWind>
+		<fillPercent>1</fillPercent>
+		<castEdgeShadows>true</castEdgeShadows>
+		<canOverlapZones>false</canOverlapZones>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<designationCategory>Biotech</designationCategory>
+		<uiOrder>2210</uiOrder>
+		<researchPrerequisites>
+			<li>GrowthVats</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+			<workTableRoomRole>Laboratory</workTableRoomRole>
+			<buildingTags>
+				<li>Biotech</li>
+			</buildingTags>
+		</building>
+		<modExtensions>
+			<li Class="KaminoCloning.KaminoFacilityExtension">
+				<!-- speed multiplier for every working growth vat next to the center -->
+				<baseSpeed>1.5</baseSpeed>
+				<!-- extra speed for each active Cloning accelerator (max 4 per center) -->
+				<perModule>0.5</perModule>
+				<!-- how many cells outside the 5x5 footprint a vat may be and still count as "next to" it (1 = touching, diagonals included) -->
+				<adjacency>1</adjacency>
+				<!-- 0 = speed is free, 1 = power use grows in step with the speed -->
+				<extraPowerPerSpeed>0.6</extraPowerPerSpeed>
+
+				<!-- Upgrade levels, bought in order with the "Upgrade" button. The cost is taken from your stockpiles.
+				     speedBonus is added to the growth speed multiplier (it stacks). Add or remove levels freely. -->
+				<upgrades>
+					<li>
+						<label>overclocked cores</label>
+						<speedBonus>0.5</speedBonus>
+						<cost>
+							<li>Steel->300</li>
+							<li>ComponentIndustrial->8</li>
+						</cost>
+					</li>
+					<li>
+						<label>spacer-grade reactors</label>
+						<speedBonus>0.75</speedBonus>
+						<cost>
+							<li>Plasteel->150</li>
+							<li>Gold->60</li>
+							<li>ComponentSpacer->4</li>
+						</cost>
+					</li>
+					<li>
+						<label>master tuning</label>
+						<speedBonus>1.0</speedBonus>
+						<cost>
+							<li>Plasteel->300</li>
+							<li>Gold->150</li>
+							<li>ComponentSpacer->8</li>
+						</cost>
+					</li>
+				</upgrades>
+
+				<!-- Go-juice boost: the whole growth speed is multiplied by boostMultiplier for boostDurationTicks (60000 = 1 day).
+				     Remove boostItem to turn the boost off. -->
+				<boostItem>GoJuice</boostItem>
+				<boostMultiplier>2</boostMultiplier>
+				<boostDurationTicks>30000</boostDurationTicks>
+
+				<!-- Nutrition tank: the center stores this much nutrition and tops up the vats around it (a vat holds 10).
+				     These are only the default foods; the player picks the real selection with the "Choose food" button. -->
+				<nutritionCapacity>300</nutritionCapacity>
+				<!-- A growth vat next to the center can hold this much nutrition (vanilla is 10). -->
+				<vatNutritionCapacity>50</vatNutritionCapacity>
+				<nutritionFoods>
+					<li>MealNutrientPaste</li>
+					<li>Pemmican</li>
+					<li>Kibble</li>
+				</nutritionFoods>
+			</li>
+		</modExtensions>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>1500</basePowerConsumption>
+				<idlePowerDraw>150</idlePowerDraw>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_AffectedByFacilities">
+				<linkableFacilities>
+					<li>KaminoAccelerator</li>
+				</linkableFacilities>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- Small module: place up to 4 near the center, each adds speed (see perModule above). -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>KaminoAccelerator</defName>
+		<label>cloning accelerator</label>
+		<description>A module that pushes the cloning center harder. Each powered accelerator within a few cells of the center (up to five) adds growth speed to every vat next to the center. Costs extra power and nutrition while the vats run faster.</description>
+		<thingClass>Building</thingClass>
+		<graphicData>
+			<texPath>Things/Building/KaminoAccelerator</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<size>(1,1)</size>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MaxHitPoints>200</MaxHitPoints>
+			<WorkToBuild>6000</WorkToBuild>
+			<Mass>12</Mass>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<Steel>80</Steel>
+			<ComponentIndustrial>3</ComponentIndustrial>
+		</costList>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>30</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<canOverlapZones>false</canOverlapZones>
+		<designationCategory>Biotech</designationCategory>
+		<uiOrder>2211</uiOrder>
+		<researchPrerequisites>
+			<li>GrowthVats</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<building>
+			<buildingTags>
+				<li>Biotech</li>
+			</buildingTags>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable"/>
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>5</maxSimultaneous>
+				<maxDistance>7</maxDistance>
+				<requiresLOS>false</requiresLOS>
+			</li>
+		</comps>
+	</ThingDef>
+
+</Defs>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- The DNA sample: reusable, linked to its donor. -->
+	<ThingDef>
+		<defName>KaminoDNASample</defName>
+		<label>DNA sample</label>
+		<description>A reusable DNA sample linked to its donor. Put it in a growth vat (right-click the empty vat) or inside a cloning center to grow a clone with the donor's genes and appearance.</description>
+		<thingClass>KaminoCloning.KaminoSample</thingClass>
+		<category>Item</category>
+		<graphicData>
+			<texPath>Things/KaminoSample</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<MarketValue>50</MarketValue>
+			<Mass>0.5</Mass>
+		</statBases>
+		<thingCategories>
+			<li>ItemsMisc</li>
+		</thingCategories>
+		<tradeability>None</tradeability>
+		<alwaysHaulable>true</alwaysHaulable>
+		<drawGUIOverlay>true</drawGUIOverlay>
+		<useHitPoints>true</useHitPoints>
+		<selectable>true</selectable>
+		<rotatable>false</rotatable>
+		<pathCost>14</pathCost>
+		<comps>
+			<li Class="CompProperties_HasPawnSources"/>
+		</comps>
+	</ThingDef>
+
+	<!-- Surgery: take the sample. Any medicine will do, and the donor is not harmed. -->
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>KaminoCollectSample</defName>
+		<label>collect DNA sample</label>
+		<description>Take a DNA sample that can be used to grow a clone. Needs one medicine of any kind.</description>
+		<workerClass>KaminoCloning.Recipe_KaminoSample</workerClass>
+		<jobString>Collecting a DNA sample.</jobString>
+		<workAmount>1500</workAmount>
+		<surgerySuccessChanceFactor>99999</surgerySuccessChanceFactor>
+		<deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
+		<targetsBodyPart>false</targetsBodyPart>
+		<ingredients inherit="false">
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+	</RecipeDef>
+
+</Defs>

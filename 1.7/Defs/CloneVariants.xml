@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		Clone types. Edit freely, or copy a block and add your own.
+
+		skills:   skill levels (and optionally passion None/Minor/Major) set when the clone is born
+		traits:   traits added when the clone is born (degree 0 for traits without degrees)
+		hediffs:  hediffs added when the clone is born (e.g. KaminoCommandAura)
+		apparel:  gear put on once the clone has grown up
+		weapon:   weapon equipped once the clone has grown up
+		timeFactor:    how many times longer the embryo takes to become a baby (default 1). Growing up in the vat
+		               afterwards is normal speed. (Optional growthHediff can also slow the growing-up part, see Hediffs.xml.)
+		apparel/weapon are only handed out if "Give clones their armour and weapon automatically" is on in the mod settings.
+
+		Gear below is vanilla so it always loads. To use gear from your Star Wars mods, replace the defNames
+		with the defNames from those mods (the defName must exist or the game reports an error on startup).
+	-->
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Trooper</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone trooper</label>
+		<description>Standard infantry. Decent shot, basic gear.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>7</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_AssaultRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_ARC</defName>
+		<startingRank>Rank_Captain</startingRank>
+		<label>ARC trooper</label>
+		<description>Advanced recon commando. Elite fighter with a command aura: allies nearby shoot straighter, take less damage and break less easily.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>13</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>9</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Intellectual</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<traits>
+			<li>
+				<trait>Tough</trait>
+			</li>
+		</traits>
+		<hediffs>
+			<li>KaminoCommandAura</li>
+		</hediffs>
+		<timeFactor>20</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_ChargeRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Medic</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone medic</label>
+		<description>Field medic. Excellent with medicine, carries a sidearm.</description>
+		<skills>
+			<li>
+				<skill>Medicine</skill>
+				<level>13</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+		</apparel>
+		<weapon>Gun_Autopistol</weapon>
+		<timeFactor>1.5</timeFactor>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Engineer</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone engineer</label>
+		<description>Combat engineer. Builds, repairs and crafts.</description>
+		<skills>
+			<li>
+				<skill>Construction</skill>
+				<level>12</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Crafting</skill>
+				<level>9</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+		</apparel>
+		<weapon>Gun_Autopistol</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Commando</defName>
+		<startingRank>Rank_FirstLieutenant</startingRank>
+		<label>clone commando</label>
+		<description>Elite commando, far better than a normal trooper in every way, but the embryo takes ten times as long to form.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>16</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>13</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Intellectual</skill>
+				<level>6</level>
+			</li>
+			<li>
+				<skill>Medicine</skill>
+				<level>6</level>
+			</li>
+			<li>
+				<skill>Construction</skill>
+				<level>6</level>
+			</li>
+		</skills>
+		<traits>
+			<li>
+				<trait>Tough</trait>
+			</li>
+			<li>
+				<trait>Nimble</trait>
+			</li>
+		</traits>
+		<hediffs>
+			<li>KaminoCommandoTraining</li>
+		</hediffs>
+		<timeFactor>10</timeFactor>
+		<apparel>
+			<li>Apparel_ArmorRecon</li>
+			<li>Apparel_ArmorHelmetRecon</li>
+		</apparel>
+		<weapon>Gun_ChargeRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Technician</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone technician</label>
+		<description>Signals and systems specialist. Hacks and researches faster and repairs broken machines better.</description>
+		<skills>
+			<li>
+				<skill>Intellectual</skill>
+				<level>12</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Crafting</skill>
+				<level>9</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Construction</skill>
+				<level>6</level>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<hediffs>
+			<li>KaminoTechnicianTraining</li>
+		</hediffs>
+		<timeFactor>2</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+		</apparel>
+		<weapon>Gun_MachinePistol</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Sniper</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone sniper</label>
+		<description>Long-range marksman. Very accurate, calm under pressure, but not much of a brawler.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>15</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>4</level>
+			</li>
+			<li>
+				<skill>Intellectual</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<traits>
+			<li>
+				<trait>ShootingAccuracy</trait>
+				<degree>1</degree>
+			</li>
+		</traits>
+		<hediffs>
+			<li>KaminoSniperTraining</li>
+		</hediffs>
+		<timeFactor>2</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_SniperRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Scout</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone scout</label>
+		<description>Advanced recon trooper (ARF). Fast, hard to hit and good at spotting traps, with a decent rifle.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>10</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>7</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Animals</skill>
+				<level>4</level>
+			</li>
+		</skills>
+		<traits>
+			<li>
+				<trait>Nimble</trait>
+			</li>
+		</traits>
+		<hediffs>
+			<li>KaminoScoutTraining</li>
+		</hediffs>
+		<timeFactor>1.5</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+		</apparel>
+		<weapon>Gun_AssaultRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Shock</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone shock trooper</label>
+		<description>Heavy assault trooper. Takes a beating, hits hard up close and shrugs off pain, but moves slower.</description>
+		<skills>
+			<li>
+				<skill>Melee</skill>
+				<level>12</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>8</level>
+				<passion>Minor</passion>
+			</li>
+		</skills>
+		<traits>
+			<li>
+				<trait>Tough</trait>
+			</li>
+		</traits>
+		<hediffs>
+			<li>KaminoShockTraining</li>
+		</hediffs>
+		<timeFactor>2</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_PumpShotgun</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Pilot</defName>
+		<startingRank>Rank_Private</startingRank>
+		<label>clone pilot</label>
+		<description>Starfighter and gunship pilot. Much better at piloting and cool-headed, with only a sidearm.</description>
+		<skills>
+			<li>
+				<skill>Intellectual</skill>
+				<level>8</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>7</level>
+			</li>
+			<li>
+				<skill>Social</skill>
+				<level>5</level>
+			</li>
+		</skills>
+		<hediffs>
+			<li>KaminoPilotTraining</li>
+		</hediffs>
+		<timeFactor>2</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+		</apparel>
+		<weapon>Gun_Autopistol</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Officer</defName>
+		<startingRank>Rank_SecondLieutenant</startingRank>
+		<label>clone officer</label>
+		<description>Field commander. Inspires the troops around them: a weaker command aura than an ARC trooper's, but with a wider reach.</description>
+		<skills>
+			<li>
+				<skill>Social</skill>
+				<level>10</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Shooting</skill>
+				<level>8</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Intellectual</skill>
+				<level>8</level>
+				<passion>Minor</passion>
+			</li>
+		</skills>
+		<hediffs>
+			<li>KaminoOfficerAura</li>
+		</hediffs>
+		<timeFactor>4.5</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_Autopistol</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+	<KaminoCloning.CloneVariantDef>
+		<defName>Kamino_Lieutenant</defName>
+		<startingRank>Rank_FirstLieutenant</startingRank>
+		<label>clone lieutenant</label>
+		<description>Squad leader. Keeps the troops around them steady: a command aura between an officer's and an ARC trooper's, and a better fighter than an officer.</description>
+		<skills>
+			<li>
+				<skill>Shooting</skill>
+				<level>11</level>
+				<passion>Major</passion>
+			</li>
+			<li>
+				<skill>Melee</skill>
+				<level>7</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Social</skill>
+				<level>7</level>
+				<passion>Minor</passion>
+			</li>
+			<li>
+				<skill>Intellectual</skill>
+				<level>5</level>
+			</li>
+		</skills>
+		<hediffs>
+			<li>KaminoLieutenantAura</li>
+		</hediffs>
+		<timeFactor>2.5</timeFactor>
+		<apparel>
+			<li>Apparel_FlakVest</li>
+			<li>Apparel_AdvancedHelmet</li>
+		</apparel>
+		<weapon>Gun_AssaultRifle</weapon>
+	</KaminoCloning.CloneVariantDef>
+
+</Defs>

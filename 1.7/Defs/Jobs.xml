@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>KaminoInsertTemplate</defName>
+		<driverClass>KaminoCloning.JobDriver_InsertTemplate</driverClass>
+		<reportString>inserting DNA sample into TargetA.</reportString>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+	<JobDef>
+		<defName>KaminoFillWithSample</defName>
+		<driverClass>KaminoCloning.JobDriver_FillWithSample</driverClass>
+		<reportString>starting a clone in TargetA.</reportString>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+</Defs>

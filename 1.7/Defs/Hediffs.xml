@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Marker on every clone made by a cloning center. Remembers the clone type and hands out its gear once grown up. -->
+	<HediffDef>
+		<defName>KaminoClone</defName>
+		<label>clone</label>
+		<description>Grown in a cloning center.</description>
+		<hediffClass>KaminoCloning.Hediff_KaminoClone</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+	</HediffDef>
+
+	<!-- Carried by ARC troopers: buffs nearby allies. Tweak radius / interval here. -->
+	<HediffDef>
+		<defName>KaminoCommandAura</defName>
+		<label>command aura</label>
+		<description>This soldier's presence steadies and sharpens the allies around them.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="KaminoCloning.HediffCompProperties_CommandAura">
+				<radius>9.9</radius>
+				<buffHediff>KaminoCommandBuff</buffHediff>
+				<intervalTicks>60</intervalTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<!-- The buff itself. The aura resets its severity to 1 every pulse; it then drains by 20 per day,
+	     i.e. it is gone about 3000 ticks (roughly 50 seconds) after the ally leaves the aura. This also keeps the buff
+	     from flickering in the health tab when allies move in and out of range. Raise the number for a shorter buff. -->
+	<HediffDef>
+		<defName>KaminoCommandBuff</defName>
+		<label>command presence</label>
+		<description>Fighting close to an ARC trooper: steadier aim, tougher under fire, better morale.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-20</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.08</ShootingAccuracyPawn>
+					<MeleeHitChance>0.05</MeleeHitChance>
+					<MentalBreakThreshold>-0.05</MentalBreakThreshold>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.9</IncomingDamageFactor>
+					<AimingDelayFactor>0.9</AimingDelayFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Slows a growing clone in the vat: the vat grows the occupant at (vat speed stat) x this factor.
+	     Removed again when the clone is an adult. -->
+	<HediffDef>
+		<defName>KaminoSlowGrowth10</defName>
+		<label>slow growth (x10)</label>
+		<description>This clone type takes ten times as long to grow up in a vat.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statFactors>
+					<GrowthVatOccupantSpeed>0.1</GrowthVatOccupantSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoSlowGrowth5</defName>
+		<label>slow growth (x5)</label>
+		<description>This clone type takes five times as long to grow up in a vat.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statFactors>
+					<GrowthVatOccupantSpeed>0.2</GrowthVatOccupantSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Permanent perks of a clone commando. -->
+	<HediffDef>
+		<defName>KaminoCommandoTraining</defName>
+		<label>commando training</label>
+		<description>Years of specialised conditioning: deadly aim, quick, hard to put down.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+					<MeleeHitChance>0.1</MeleeHitChance>
+					<MoveSpeed>0.4</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<AimingDelayFactor>0.8</AimingDelayFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Permanent perks of the other clone types. Stat names are from the base game (PilotingAbility needs Odyssey). -->
+
+	<HediffDef>
+		<defName>KaminoTechnicianTraining</defName>
+		<label>technician training</label>
+		<description>Trained on signals, locks and machinery: faster hacking and research, better repairs.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statFactors>
+					<HackingSpeed>1.35</HackingSpeed>
+					<ResearchSpeed>1.25</ResearchSpeed>
+					<FixBrokenDownBuildingSuccessChance>1.25</FixBrokenDownBuildingSuccessChance>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoSniperTraining</defName>
+		<label>sniper training</label>
+		<description>Hours on the range: steadier aim at any distance and a cool head.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.12</ShootingAccuracyPawn>
+					<MentalBreakThreshold>-0.03</MentalBreakThreshold>
+				</statOffsets>
+				<statFactors>
+					<StaggerDurationFactor>0.8</StaggerDurationFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoScoutTraining</defName>
+		<label>scout training</label>
+		<description>Reconnaissance conditioning: quick on their feet, hard to hit, careful around traps.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>0.6</MoveSpeed>
+					<MeleeDodgeChance>0.1</MeleeDodgeChance>
+					<ShootingAccuracyPawn>0.04</ShootingAccuracyPawn>
+				</statOffsets>
+				<statFactors>
+					<PawnTrapSpringChance>0.5</PawnTrapSpringChance>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoShockTraining</defName>
+		<label>shock training</label>
+		<description>Assault conditioning: hard to put down and hits hard, but heavy on the feet.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<MeleeHitChance>0.1</MeleeHitChance>
+					<MoveSpeed>-0.3</MoveSpeed>
+					<PainShockThreshold>0.15</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.85</IncomingDamageFactor>
+					<MeleeDamageFactor>1.15</MeleeDamageFactor>
+					<StaggerDurationFactor>0.5</StaggerDurationFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoPilotTraining</defName>
+		<label>pilot training</label>
+		<description>Flight school: better at piloting and calm in a tight spot.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<MentalBreakThreshold>-0.03</MentalBreakThreshold>
+				</statOffsets>
+				<statFactors>
+					<PilotingAbility>1.4</PilotingAbility>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Carried by clone officers: a weaker, wider version of the ARC command aura. -->
+	<HediffDef>
+		<defName>KaminoOfficerAura</defName>
+		<label>officer's presence</label>
+		<description>This officer's presence steadies the soldiers around them.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="KaminoCloning.HediffCompProperties_CommandAura">
+				<radius>14.9</radius>
+				<buffHediff>KaminoOfficerBuff</buffHediff>
+				<intervalTicks>60</intervalTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoOfficerBuff</defName>
+		<label>under officer's command</label>
+		<description>Fighting near a clone officer: steadier morale and slightly better aim.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-20</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.04</ShootingAccuracyPawn>
+					<MentalBreakThreshold>-0.08</MentalBreakThreshold>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.95</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Carried by clone lieutenants: a command aura between the officer's and the ARC trooper's. -->
+	<HediffDef>
+		<defName>KaminoLieutenantAura</defName>
+		<label>lieutenant's presence</label>
+		<description>This lieutenant keeps the soldiers around them steady and sharp.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="KaminoCloning.HediffCompProperties_CommandAura">
+				<radius>12.4</radius>
+				<buffHediff>KaminoLieutenantBuff</buffHediff>
+				<intervalTicks>60</intervalTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>KaminoLieutenantBuff</defName>
+		<label>under lieutenant's command</label>
+		<description>Fighting near a clone lieutenant: steadier aim and morale.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="HediffCompProperties_SeverityPerDay">
+				<severityPerDay>-20</severityPerDay>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.06</ShootingAccuracyPawn>
+					<MentalBreakThreshold>-0.06</MentalBreakThreshold>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.93</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+</Defs>

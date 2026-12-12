@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Mood bonus for being near a commander. Stage order must match the buffHediffs list below
+	     (stage 0 = officer buff, stage 1 = lieutenant buff, stage 2 = ARC buff). To add another commander type: add its buff hediff
+	     to the list and a stage here. Tweak the numbers freely. -->
+	<ThoughtDef>
+		<defName>KaminoCommandPresence</defName>
+		<workerClass>KaminoCloning.ThoughtWorker_KaminoCommand</workerClass>
+		<modExtensions>
+			<li Class="KaminoCloning.KaminoThoughtExtension">
+				<buffHediffs>
+					<li>KaminoOfficerBuff</li>
+					<li>KaminoLieutenantBuff</li>
+					<li>KaminoCommandBuff</li>
+				</buffHediffs>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>led by an officer</label>
+				<description>An officer is close by and has things in hand.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>led by a lieutenant</label>
+				<description>A lieutenant is close by and keeps us together.</description>
+				<baseMoodEffect>3.5</baseMoodEffect>
+			</li>
+			<li>
+				<label>fighting beside an ARC trooper</label>
+				<description>An ARC trooper is close by. With them around, we can handle anything.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

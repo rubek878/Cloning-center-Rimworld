@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Cloning Center</name>
+	<author>Rubek</author>
+	<packageId>rubek.cloning</packageId>
+	<modVersion>1.0.0</modVersion>
+	<description>Cloning Center adds a 5x5 building that turns DNA samples into clones, fully automatically, using the growth vats you place next to it. It does not need any other cloning mod.
+
+How it works
+- Take a DNA sample from a colonist (a quick surgery, any medicine works).
+- Put the sample inside the Cloning Center, choose a clone type and how many clones to make.
+- The center loads embryos into idle growth vats next to it. When a clone is born it is put back into a vat to grow up by itself.
+- Right-click any empty growth vat with a colonist to start a clone from a sample there too.
+
+Features
+- Order queue window: view, add, reorder and remove orders, see what every vat is doing.
+- Clone types: trooper, ARC trooper, commando, medic, engineer, technician, sniper, scout, shock trooper, pilot, officer, lieutenant. Everything is plain XML (CloneVariantDef): edit skills, traits, hediffs, gear, build time and starting rank.
+- Elite types take longer to grow as an embryo (ARC x20, commando x10 ...). The embryo-to-birth time is shown before you pick a type.
+- Speeds up every working vat next to it. Cloning accelerator modules add more speed, and a dose of go-juice multiplies the whole production speed for a while. Faster growth costs more power and nutrition.
+- Nutrition tank: choose which foods the center takes from your stockpiles, and vats next to it can hold up to 50 nutrition.
+- Four looks to choose from in the mod settings: clean white, Republic military, organic biotech, dark high-tech.
+- Clones are always born healthy and skip the growth-moment trait choices. Mod settings: turn trait inheritance off, give clones their armour and weapon automatically (off by default), give a starting rank.
+
+Optional integrations (nothing breaks without them): Rocket's Ranks (starting ranks), Growth Accelerator by Kathanon (its accelerators also speed up embryos).
+
+Requires Biotech and Harmony. Safe to add to an existing save. Removing it from a running save is not supported.</description>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+		</li>
+		<li>
+			<packageId>Ludeon.RimWorld.Biotech</packageId>
+			<displayName>Biotech</displayName>
+			<steamWorkshopUrl>steam://url/StoreAppPage/1826140</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>sebastian.cloneautonumber</li>
+	</loadAfter>
+</ModMetaData>
