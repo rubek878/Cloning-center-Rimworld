@@ -25,7 +25,7 @@ Optional: Rocket's Ranks (starting ranks), Growth Accelerator by Kathanon (also 
 Safe to add to an existing save. Removing it from a running save is not supported.
 
 ## Install
-Copy this folder into `RimWorld/Mods`, or subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854584295).
+Copy this folder into `RimWorld/Mods`.
 
 ## Building from source
 `cd Source && dotnet build -c Release` (see `KaminoCloning.csproj` for the game assemblies it expects). Output goes to `1.7/Assemblies`.
